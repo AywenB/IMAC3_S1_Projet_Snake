@@ -1,8 +1,44 @@
 #include <chrono>
 #include <iostream>
 #include <thread>
-
 #include <terminal_ctrl.hpp>
+#include "Snake.hpp"
+
+void key_touch(bool & running) {
+// Vide toutes les touches en attente sans bloquer la boucle de jeu
+        while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
+            // if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
+            //     running = false;
+            // }
+            
+            switch (*key)
+            {
+            case terminal_ctrl::KeyCode::KEY_ESCAPE:
+                running = false;
+                break;
+
+            case terminal_ctrl::KeyCode::KEY_UP:
+                running = false;
+                break;
+
+            case terminal_ctrl::KeyCode::KEY_DOWN:
+                running = false;
+                break;
+
+            case terminal_ctrl::KeyCode::KEY_LEFT:
+                running = false;
+                break;
+
+            case terminal_ctrl::KeyCode::KEY_RIGHT:
+                running = false;
+                break;
+            
+            default:
+                // running = false;
+                break;
+            }
+        }
+}
 
 int main() {
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
@@ -20,15 +56,13 @@ int main() {
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
 
+        //creation des objets
+
+
         std::cout << "Snake template\n";
         std::cout << "Appuyez sur Echap pour quitter\n";
 
-        // Vide toutes les touches en attente sans bloquer la boucle de jeu
-        while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
-            if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
-                running = false;
-            }
-        }
+        key_touch(running);
 
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
