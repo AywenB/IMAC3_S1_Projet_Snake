@@ -1,48 +1,52 @@
-#pragma once
-#include <vector>
-#include "position.cpp"
+#include <iostream>
+#include "grille.hpp"
 
-class Grille {
-    int width {};
-    int height {};
-    std::vector <std::vector<char>> grille {};
-    char const MUR = 'm';
-    char const VIDE = '.';
-    
-    Grille(int width, int height) {
-        this->width = width;
-        this->height = height;
-        //initialisation de la grille avec les murs.
-        initialize_borders();
-    }
+Grille::Grille(int width, int height)
+{
+    this->width = width;
+    this->height = height;
+    // initialisation de la grille avec les murs.
+    initialize_borders();
+}
 
-    void initialize_borders () {
-        for (size_t i {}; i < width; i++)
+void Grille::initialize_borders()
+{
+    for (size_t i{}; i < width; i++)
+    {
+        for (size_t j{}; j < height; j++)
         {
-            for (size_t j {}; j < height; j++)
+            if (i == 0 || j == 0 || i == width - 1 || j == height - 1)
             {
-                if(i == 0 || j == 0 || i == width-1 || j == height-1) {
-                    grille[i][j] = MUR;
-                } else {
-                   grille[i][j] = VIDE;
-                }
+                grille[i][j] = MUR;
             }
-            
+            else
+            {
+                grille[i][j] = VIDE;
+            }
         }
-        
     }
+}
 
-    public:
-    bool there_is_a_wall(Position const position) {
-        if(grille[position.x][position.y] == MUR) {
-            return true;
-        }
-        else {
-            return false;
-        }
+bool Grille::there_is_a_wall(Position const position)
+{
+    if (grille[position.x][position.y] == MUR)
+    {
+        return true;
     }
+    else
+    {
+        return false;
+    }
+}
 
-    void draw () {
-        
+void Grille::draw()
+{
+    for (size_t i{}; i < width; i++)
+    {
+        for (size_t j{}; j < height; j++)
+        {
+            std::cout << grille[i][j];
+        }
+        std::cout << std::endl;
     }
-};
+}

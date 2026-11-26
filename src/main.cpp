@@ -2,14 +2,15 @@
 #include <iostream>
 #include <thread>
 #include <terminal_ctrl.hpp>
-#include "Snake.hpp"
 
-void key_touch(bool & running) {
+#include "Snake.hpp"
+#include "grille.hpp"
+#include "direction.hpp"
+#include "position.hpp"
+
+void key_touch(bool & running, Snake & snake) {
 // Vide toutes les touches en attente sans bloquer la boucle de jeu
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
-            // if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
-            //     running = false;
-            // }
             
             switch (*key)
             {
@@ -18,23 +19,23 @@ void key_touch(bool & running) {
                 break;
 
             case terminal_ctrl::KeyCode::KEY_UP:
-                running = false;
+                snake.change_snake_direction(Direction::HAUT);
                 break;
 
             case terminal_ctrl::KeyCode::KEY_DOWN:
-                running = false;
+                snake.change_snake_direction(Direction::BAS);
                 break;
 
             case terminal_ctrl::KeyCode::KEY_LEFT:
-                running = false;
+                snake.change_snake_direction(Direction::DROITE);
                 break;
 
             case terminal_ctrl::KeyCode::KEY_RIGHT:
-                running = false;
+                snake.change_snake_direction(Direction::GAUCHE);
                 break;
             
             default:
-                // running = false;
+                running = false;
                 break;
             }
         }
@@ -51,18 +52,28 @@ int main() {
 
     bool running {true};
 
+    //TODO faire l'ecran de choix de la taille du jeu
+
+    //creation des objets
+    Position position {10,10};
+    Snake snake (position, 3);
+    Grille grille (20, 20);
+
     while (running) {
         // Efface l'écran et replace le curseur en haut à gauche
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
 
-        //creation des objets
-
-
-        std::cout << "Snake template\n";
         std::cout << "Appuyez sur Echap pour quitter\n";
 
-        key_touch(running);
+        grille.draw();
+
+        //verification de collision
+        if(snake.is_biting_its_tail()) {
+
+        }
+
+        key_touch(running, snake);
 
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
