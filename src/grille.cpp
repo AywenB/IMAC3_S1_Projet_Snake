@@ -1,16 +1,42 @@
 #include <iostream>
 #include "grille.hpp"
 
-Grille::Grille(int width, int height)
-{
-    this->width = width;
-    this->height = height;
-    // initialisation de la grille avec les murs.
-    initialize_borders();
-}
-
 void Grille::initialize_borders()
 {
+    switch (width)
+    {
+    case 10:
+        grille = {
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '}
+        };
+        break;
+    
+    default:
+        grille = {
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '},
+            {' ',' ',' ',' ',' ',' ',' ',' ',' ',' '}
+        };
+        break;
+    }
+    
+
     for (size_t i{}; i < width; i++)
     {
         for (size_t j{}; j < height; j++)
@@ -25,7 +51,7 @@ void Grille::initialize_borders()
             }
         }
     }
-}
+};
 
 bool Grille::there_is_a_wall(Position const position)
 {
@@ -37,16 +63,4 @@ bool Grille::there_is_a_wall(Position const position)
     {
         return false;
     }
-}
-
-void Grille::draw()
-{
-    for (size_t i{}; i < width; i++)
-    {
-        for (size_t j{}; j < height; j++)
-        {
-            std::cout << grille[i][j];
-        }
-        std::cout << std::endl;
-    }
-}
+};
