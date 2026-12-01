@@ -14,16 +14,16 @@ void Snake::move () {
             switch (direction)
             {
             case Direction::DROITE:
-                body[i] = {body[i].x, body[i].y + 1};
+                body[i] = {body[i].x + 1, body[i].y};
                 break;
             case Direction::GAUCHE:
-                body[i] = {body[i].x, body[i].y - 1};
+                body[i] = {body[i].x  - 1, body[i].y};
                 break;
             case Direction::HAUT:
-                body[i] = {body[i].x - 1, body[i].y};
+                body[i] = {body[i].x, body[i].y - 1};
                 break;
             case Direction::BAS:
-                body[i] = {body[i].x + 1, body[i].y};
+                body[i] = {body[i].x, body[i].y  + 1};
                 break;
 
             default:
@@ -41,10 +41,35 @@ void Snake::move () {
     }
 };
 
-void Snake::change_snake_direction (Direction const new_direction) {
-    if(new_direction != direction) {
-        std::cout << "NVL direction !\n";
-        direction = new_direction;
+void Snake::change_direction (Direction const new_direction) {
+    switch (new_direction)
+    {
+    case Direction::HAUT:
+        if(direction != Direction::BAS) {
+            direction = new_direction;
+        }
+        break;
+
+    case Direction::BAS:
+        if(direction != Direction::HAUT) {
+            direction = new_direction;
+        }
+        break;
+
+    case Direction::GAUCHE:
+        if(direction != Direction::DROITE) {
+            direction = new_direction;
+        }
+        break;
+
+    case Direction::DROITE:
+        if(direction != Direction::GAUCHE) {
+            direction = new_direction;
+        }
+        break;
+    
+    default:
+        break;
     }
 };
 
@@ -62,7 +87,7 @@ bool Snake::is_biting_its_tail () {
     return false;
 };
 
-// TODO faire fonction où il grandi
-void Snake::make_snake_grow() {
-    
+void Snake::grow() {
+    body.push_back({body[body.size()-1].x,body[body.size()-1].y});
+    score+=10;
 };

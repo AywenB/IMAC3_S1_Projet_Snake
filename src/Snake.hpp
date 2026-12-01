@@ -1,15 +1,17 @@
 #pragma once
 #include <vector>
-#include "position.hpp"
-#include "direction.hpp"
+#include "Position.hpp"
+#include "Direction.hpp"
 
 struct Snake {
     std::vector<Position> body {{5,5}, {5,6}};
     Direction direction {Direction::HAUT};
     int score {};
+    char const TETE_SERPENT = 'X';
+    char const CORPS_SERPENT = 'x';
 
     void move ();
-    void change_snake_direction (Direction const new_direction);
+    void change_direction (Direction const new_direction);
     bool is_biting_its_tail ();
-    void make_snake_grow();
+    void grow();
 };
