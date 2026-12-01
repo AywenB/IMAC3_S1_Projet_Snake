@@ -13,7 +13,7 @@ FetchContent_Declare(
 # Clone terminal_ctrl puis ajoute son CMakeLists.txt au projet
 FetchContent_MakeAvailable(terminal_ctrl)
 
-add_executable(snake src/main.cpp src/jeu.cpp src/grille.cpp src/Snake.cpp)
+add_executable(snake src/main.cpp src/Jeu.cpp src/Grille.cpp src/Snake.cpp src/Menu.cpp src/Enemy.cpp)
 target_compile_features(snake PRIVATE cxx_std_20)
 
 # terminal_ctrl
