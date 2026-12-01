@@ -1,8 +1,8 @@
 #pragma once
 
 struct Menu {
-    int choix {};
+    int choice {};
 
-    void afficherMenu();
-    void afficherChoix();
+    void show_menu();
+    void show_choices();
 };

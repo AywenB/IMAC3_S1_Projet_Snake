@@ -1,11 +1,11 @@
-#include "Jeu.hpp"
+#include "Game.hpp"
 #include <terminal_ctrl.hpp>
 #include <thread>
 #include <chrono>
 #include <iostream>
 
-void Jeu::initialize_game(int choix) {
-    switch (choix)
+void Game::initialize_game(int choice) {
+    switch (choice)
     {
     case 1:
         plateau.height = 15;
@@ -24,12 +24,12 @@ void Jeu::initialize_game(int choix) {
     default:
         break;
     }
-    plateau.initialize_borders(choix);
+    plateau.initialize_borders(choice);
 }
 
-void Jeu::key_touch()
+void Game::key_touch()
 {
-    // Vide toutes les touches en attente sans bloquer la boucle de jeu
+    // Vide toutes les touches en attente sans bloquer la boucle de Game
     while (std::optional<terminal_ctrl::KeyCode> const key{terminal_ctrl::get_key_non_blocking()})
     {
 
@@ -41,18 +41,18 @@ void Jeu::key_touch()
             break;
 
         case terminal_ctrl::KeyCode::KEY_z:
-            new_direction = Direction::HAUT;
+            new_direction = Direction::UP;
             break;
 
         case terminal_ctrl::KeyCode::KEY_s:
-            new_direction = Direction::BAS;
+            new_direction = Direction::DOWN;
             break;
         case terminal_ctrl::KeyCode::KEY_q:
-            new_direction = Direction::GAUCHE;
+            new_direction = Direction::LEFT;
             break;
 
         case terminal_ctrl::KeyCode::KEY_d:
-            new_direction = Direction::DROITE;
+            new_direction = Direction::RIGHT;
             break;
 
         default:
@@ -61,7 +61,7 @@ void Jeu::key_touch()
     }
 };
 
-void Jeu::draw()
+void Game::draw()
 {
     for (size_t ligne{}; ligne < plateau.height; ligne++)
     {
@@ -80,22 +80,22 @@ void Jeu::draw()
             }
 
             if(snake.body[0].x == colonne && snake.body[0].y == ligne) {
-                std::cout << snake.TETE_SERPENT;
+                std::cout << snake.HEAD;
             }
             else if(there_is_the_snake_body) {
-                std::cout << snake.CORPS_SERPENT;
+                std::cout << snake.BODY;
             } else if (Enemy.position.x == colonne && Enemy.position.y == ligne) {
                 std::cout << Enemy.CORPS;
             } else {
-                std::cout << plateau.grille[ligne][colonne];
+                std::cout << plateau.grid[ligne][colonne];
             }
         }
         std::cout << std::endl;
     }
 };
 
-// boucle de jeu
-void Jeu::play()
+// boucle de Game
+void Game::play()
 {
     spawn_food();
     while (running)
@@ -124,13 +124,13 @@ void Jeu::play()
             spawn_food();
         }
 
-        // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
+        // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du Game
         std::this_thread::sleep_for(std::chrono::milliseconds(250));
     }
 };
 
 
-void Jeu::spawn_food() {
+void Game::spawn_food() {
     bool on_peut_placer_la_nourriture {};
     Position position_aleatoire {};
     do {
@@ -153,7 +153,7 @@ void Jeu::spawn_food() {
     } while(!on_peut_placer_la_nourriture);
 
     //on place la nourriture dans la grille
-    plateau.grille[nourriture.y][nourriture.x] = '.';
-    plateau.grille[position_aleatoire.y][position_aleatoire.x] = NOURRITURE;
+    plateau.grid[nourriture.y][nourriture.x] = '.';
+    plateau.grid[position_aleatoire.y][position_aleatoire.x] = NOURRITURE;
     nourriture = position_aleatoire;
 }

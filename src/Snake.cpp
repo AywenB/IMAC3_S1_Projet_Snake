@@ -4,25 +4,25 @@
 //TODO optimiser
 void Snake::move () {
     Position chair{};
-    Position empreinte{};
+    Position footprint{};
     for (size_t i{}; i < body.size(); i++)
     {
 
         if (i == 0) // si c'est la tête
         {
-            empreinte = body[i];
+            footprint = body[i];
             switch (direction)
             {
-            case Direction::DROITE:
+            case Direction::RIGHT:
                 body[i] = {body[i].x + 1, body[i].y};
                 break;
-            case Direction::GAUCHE:
+            case Direction::LEFT:
                 body[i] = {body[i].x  - 1, body[i].y};
                 break;
-            case Direction::HAUT:
+            case Direction::UP:
                 body[i] = {body[i].x, body[i].y - 1};
                 break;
-            case Direction::BAS:
+            case Direction::DOWN:
                 body[i] = {body[i].x, body[i].y  + 1};
                 break;
 
@@ -35,8 +35,8 @@ void Snake::move () {
         {
             // on echange la position du corps du serpent avec son empreinte laissé derrière lui
             chair = body[i];
-            body[i] = empreinte;
-            empreinte = chair;
+            body[i] = footprint;
+            footprint = chair;
         }
     }
 };
@@ -44,26 +44,26 @@ void Snake::move () {
 void Snake::change_direction (Direction const new_direction) {
     switch (new_direction)
     {
-    case Direction::HAUT:
-        if(direction != Direction::BAS) {
+    case Direction::UP:
+        if(direction != Direction::DOWN) {
             direction = new_direction;
         }
         break;
 
-    case Direction::BAS:
-        if(direction != Direction::HAUT) {
+    case Direction::DOWN:
+        if(direction != Direction::UP) {
             direction = new_direction;
         }
         break;
 
-    case Direction::GAUCHE:
-        if(direction != Direction::DROITE) {
+    case Direction::LEFT:
+        if(direction != Direction::RIGHT) {
             direction = new_direction;
         }
         break;
 
-    case Direction::DROITE:
-        if(direction != Direction::GAUCHE) {
+    case Direction::RIGHT:
+        if(direction != Direction::LEFT) {
             direction = new_direction;
         }
         break;

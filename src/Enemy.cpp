@@ -31,22 +31,22 @@ std::vector<Direction> definition_proba_direction(Position const position, int c
 
     for (int i {}; i < proba_bas; i++)
     {
-        tableau.push_back(Direction::BAS);
+        tableau.push_back(Direction::DOWN);
     }
     
     for (int i {}; i < proba_haut; i++)
     {
-        tableau.push_back(Direction::HAUT);
+        tableau.push_back(Direction::UP);
     }
     
     for (int i {}; i < proba_gauche; i++)
     {
-        tableau.push_back(Direction::GAUCHE);
+        tableau.push_back(Direction::LEFT);
     }
     
     for (int i {}; i < proba_droite; i++)
     {
-        tableau.push_back(Direction::DROITE);
+        tableau.push_back(Direction::RIGHT);
     }
     
     
@@ -66,34 +66,34 @@ void change_direction(Direction & direction, Position const position, int const 
     //changement de direction aleatoire
     switch (tableau_probabilitees_direction[random])
     {
-    case Direction::HAUT:
+    case Direction::UP:
         if(position.y-1 > 0) {
-            direction = Direction::HAUT;
+            direction = Direction::UP;
         } else {
-            direction = Direction::BAS;
+            direction = Direction::DOWN;
         }
         break;
-    case Direction::GAUCHE:
+    case Direction::LEFT:
         if(position.x-1 > 0) {
-            direction = Direction::GAUCHE;
+            direction = Direction::LEFT;
         } else {
-            direction = Direction::DROITE;
+            direction = Direction::RIGHT;
         }
         break;
 
-    case Direction::DROITE:
+    case Direction::RIGHT:
         if(position.x+1 < width-1) {
-            direction = Direction::DROITE;
+            direction = Direction::RIGHT;
         } else {
-            direction = Direction::GAUCHE;
+            direction = Direction::LEFT;
         }
         break;
     
     default:
         if(position.y+1 < height-1) {
-            direction = Direction::BAS;
+            direction = Direction::DOWN;
         } else {
-            direction = Direction::HAUT;
+            direction = Direction::UP;
         }
         break;
     }
@@ -105,16 +105,16 @@ void Enemy::move(int const width, int const height) {
 
     switch (direction)
     {
-    case Direction::DROITE:
+    case Direction::RIGHT:
         position = {position.x + 1, position.y};
         break;
-    case Direction::GAUCHE:
+    case Direction::LEFT:
         position = {position.x  - 1, position.y};
         break;
-    case Direction::HAUT:
+    case Direction::UP:
         position = {position.x, position.y - 1};
         break;
-    case Direction::BAS:
+    case Direction::DOWN:
         position = {position.x, position.y  + 1};
         break;
 

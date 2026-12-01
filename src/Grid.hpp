@@ -3,13 +3,13 @@
 #include "Position.hpp"
 
 //grille[ligne (height)][colonne (width)]
-struct Grille {
+struct Grid {
     int width {};
     int height {};
-    std::vector <std::vector<char>> grille {};
-    char const MUR = 'm';
-    char const VIDE = '.';
+    std::vector <std::vector<char>> grid {};
+    char const WALL = 'm';
+    char const VOID = '.';
     
-    void initialize_borders (int choix);
+    void initialize_borders (int choice);
     bool there_is_a_wall(Position const position);
 };

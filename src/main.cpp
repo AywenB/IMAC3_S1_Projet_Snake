@@ -1,4 +1,4 @@
-#include "Jeu.hpp"
+#include "Game.hpp"
 #include "Menu.hpp"
 #include <terminal_ctrl.hpp>
 #include <thread>
@@ -15,18 +15,18 @@ int main() {
     terminal_ctrl::set_cursor_visibility(false);
 
     //creation des objets
-    Jeu jeu {};
+    Game game {};
     Menu menu {};
 
     //affichage du menu
-    menu.afficherMenu();
+    menu.show_menu();
 
     //mise en place du jeu
-    jeu.initialize_game(menu.choix);
+    game.initialize_game(menu.choice);
 
-    jeu.play();
+    game.play();
 
-    std::cout << "Vous avez fini avec " << jeu.snake.score << " points !\n";
+    std::cout << "Vous avez fini avec " << game.snake.score << " points !\n";
     std::this_thread::sleep_for(std::chrono::milliseconds(4000));
     terminal_ctrl::restore_default_attributes();
     // Restaure le curseur et efface l'écran avant de quitter

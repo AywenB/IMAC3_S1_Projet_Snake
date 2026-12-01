@@ -5,10 +5,10 @@
 
 struct Snake {
     std::vector<Position> body {{5,5}, {5,6}};
-    Direction direction {Direction::HAUT};
+    Direction direction {Direction::UP};
     int score {};
-    char const TETE_SERPENT = 'X';
-    char const CORPS_SERPENT = 'x';
+    char const HEAD = 'X';
+    char const BODY = 'x';
 
     void move ();
     void change_direction (Direction const new_direction);

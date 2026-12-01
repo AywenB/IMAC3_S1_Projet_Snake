@@ -2,13 +2,13 @@
 #pragma once
 
 #include "Snake.hpp"
-#include "Grille.hpp"
+#include "Grid.hpp"
 #include "Enemy.hpp"
 
-struct Jeu {
+struct Game {
     Snake snake {};
     Enemy Enemy {};
-    Grille plateau {};
+    Grid plateau {};
     Position nourriture {};
     Direction new_direction {};
     bool running {true};
@@ -19,6 +19,6 @@ struct Jeu {
     void draw();
     void play();
 
-    void initialize_game(int choix);
+    void initialize_game(int choice);
     void spawn_food();
 };
