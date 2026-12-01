@@ -2,18 +2,23 @@
 #pragma once
 
 #include "Snake.hpp"
-#include "grille.hpp"
+#include "Grille.hpp"
+#include "Enemy.hpp"
 
 struct Jeu {
     Snake snake {};
+    Enemy Enemy {};
     Grille plateau {};
+    Position nourriture {};
+    Direction new_direction {};
     bool running {true};
+    char const NOURRITURE = 'o';
         
     void key_touch();
 
     void draw();
-    //boucle de jeu
     void play();
 
-    void initialize_game(int width, int height);
+    void initialize_game(int choix);
+    void spawn_food();
 };
