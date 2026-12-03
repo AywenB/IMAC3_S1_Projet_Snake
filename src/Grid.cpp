@@ -1,4 +1,3 @@
-#include <iostream>
 #include "Grid.hpp"
 
 void Grid::initialize_borders(int choice)
@@ -97,11 +96,6 @@ void Grid::initialize_borders(int choice)
             }
         }
     }
-
-    //verif de cmt ça marche
-    // std::cout << grid[0][0] << std::endl; //m
-    // std::cout << grid[1][0] << std::endl; //.
-    // std::cout << grid[0][1] << std::endl; //m
 };
 
 bool Grid::there_is_a_wall(Position const position)
