@@ -2,6 +2,7 @@
 #include <vector>
 #include "Position.hpp"
 #include "Direction.hpp"
+#include <iostream>
 
 struct Snake {
     std::vector<Position> body {{5,5}, {5,6}};

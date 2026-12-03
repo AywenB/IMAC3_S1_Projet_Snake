@@ -5,6 +5,11 @@
 #include "Grid.hpp"
 #include "Enemy.hpp"
 
+#include <terminal_ctrl.hpp>
+#include <thread>
+#include <chrono>
+#include <iostream>
+
 struct Game {
     Snake snake {};
     Enemy Enemy {};

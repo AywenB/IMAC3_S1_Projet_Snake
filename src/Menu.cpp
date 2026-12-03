@@ -1,4 +1,3 @@
-#include <iostream>
 #include "Menu.hpp"
 
 void Menu::show_choices() {

@@ -1,5 +1,4 @@
 #include "Snake.hpp"
-#include <iostream>
 
 //TODO optimiser
 void Snake::move () {

@@ -1,7 +1,4 @@
 #include "Enemy.hpp"
-#include <cstdlib>
-#include <iostream>
-#include <vector>
 
 std::vector<Direction> definition_proba_direction(Position const position, int const width, int const height) {
     int proba_haut {4};

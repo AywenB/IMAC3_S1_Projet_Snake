@@ -1,8 +1,4 @@
 #include "Game.hpp"
-#include <terminal_ctrl.hpp>
-#include <thread>
-#include <chrono>
-#include <iostream>
 
 void Game::initialize_game(int choice) {
     switch (choice)

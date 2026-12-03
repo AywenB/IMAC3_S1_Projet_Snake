@@ -2,6 +2,8 @@
 #include "Position.hpp"
 #include "Direction.hpp"
 #include <vector>
+#include <cstdlib>
+#include <iostream>
 
 struct Enemy {
     Position position {7,7};
