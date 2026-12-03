@@ -113,8 +113,21 @@ void Game::play()
         snake.move();
         Enemy.move(plateau.width, plateau.height);
         // verification des collisions
-        if (snake.is_biting_its_tail() || plateau.there_is_a_wall(snake.body[0]) || Enemy.is_touching_snake(snake.body))
+        if (snake.is_biting_its_tail())
         {
+            std::cout << "Le serpent s'est mordu la queue !\n";
+            running = false;
+        }
+        if (plateau.there_is_a_wall(snake.body[0]))
+        {
+            std::cout << "Le serpent a percuté un mur !\n";
+            
+            running = false;
+        }
+        if (Enemy.is_touching_snake(snake.body))
+        {
+            std::cout << "L'ennemie a touché le serpent !\n";
+            
             running = false;
         }
 
