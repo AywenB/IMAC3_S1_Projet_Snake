@@ -101,6 +101,7 @@ void Game::play()
         terminal_ctrl::set_cursor_position(1, 1);
 
         std::cout << "Appuyez sur Echap pour quitter\n";
+        std::cout << "Déplacez-vous avec les touches ZQSD\n";
 
         // affichage de tout
         draw();
