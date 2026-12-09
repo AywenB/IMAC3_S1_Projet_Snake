@@ -103,8 +103,6 @@ void Game::play()
         std::cout << "Appuyez sur Echap pour quitter\n";
         std::cout << "Déplacez-vous avec les touches ZQSD\n";
 
-        // affichage de tout
-        draw();
         key_touch();
         snake.change_direction(new_direction);
         snake.move();
@@ -133,6 +131,8 @@ void Game::play()
             snake.grow();
             spawn_food();
         }
+        // affichage de tout
+        draw();
 
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du Game
         std::this_thread::sleep_for(std::chrono::milliseconds(350));
@@ -146,11 +146,14 @@ void Game::spawn_food() {
     do {
         on_peut_placer_la_nourriture = true;
         //generation d'une position aleatoire
-        position_aleatoire = {rand()%plateau.height,rand()%plateau.width};
+        position_aleatoire = {rand()%(plateau.width-1),rand()%(plateau.height-1)};
+
+        //verification de si la nourriture est dans un mur
         if(plateau.there_is_a_wall(position_aleatoire)) {
             on_peut_placer_la_nourriture = false;
         }
 
+        //verification de si la nourriture est dans le serpent
         if(on_peut_placer_la_nourriture) {
             for (size_t i = 0; i < snake.body.size(); i++)
             {
@@ -163,7 +166,9 @@ void Game::spawn_food() {
     } while(!on_peut_placer_la_nourriture);
 
     //on place la nourriture dans la grille
-    plateau.grid[nourriture.y][nourriture.x] = '.';
+    if(nourriture.x != 0 && nourriture.y != 0) {
+        plateau.grid[nourriture.y][nourriture.x] = '.';
+    }
     plateau.grid[position_aleatoire.y][position_aleatoire.x] = NOURRITURE;
     nourriture = position_aleatoire;
 }
