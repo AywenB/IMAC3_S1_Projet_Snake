@@ -14,6 +14,8 @@ int main() {
     // Cache le curseur pour éviter les clignotements pendant le redessin.
     terminal_ctrl::set_cursor_visibility(false);
 
+    std::srand(std::time(nullptr));
+
     //creation des objets
     Game game {};
     Menu menu {};
