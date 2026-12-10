@@ -1,4 +1,5 @@
-#include "jeu.hpp"
+#include "Game.hpp"
+#include "Menu.hpp"
 #include <terminal_ctrl.hpp>
 #include <thread>
 #include <chrono>
@@ -12,19 +13,23 @@ int main() {
 
     // Cache le curseur pour éviter les clignotements pendant le redessin.
     terminal_ctrl::set_cursor_visibility(false);
-while(true) {
 
-        //creation des objets
-    Jeu jeu {};
+    std::srand(std::time(nullptr));
 
-    jeu.initialize_game(10,10);
+    //creation des objets
+    Game game {};
+    Menu menu {};
 
-    //TODO faire l'ecran de choix de la taille du jeu
+    //affichage du menu
+    menu.show_menu();
 
-    jeu.play();
+    //mise en place du jeu
+    game.initialize_game(menu.choice);
 
-}
+    game.play();
 
+    std::cout << "Vous avez fini avec " << game.snake.score << " points !\n";
+    std::this_thread::sleep_for(std::chrono::milliseconds(4000));
     terminal_ctrl::restore_default_attributes();
     // Restaure le curseur et efface l'écran avant de quitter
     terminal_ctrl::set_cursor_visibility(true);

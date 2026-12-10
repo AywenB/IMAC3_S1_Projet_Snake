@@ -1,29 +1,28 @@
 #include "Snake.hpp"
-#include <iostream>
 
 //TODO optimiser
 void Snake::move () {
     Position chair{};
-    Position empreinte{};
+    Position footprint{};
     for (size_t i{}; i < body.size(); i++)
     {
 
         if (i == 0) // si c'est la tête
         {
-            empreinte = body[i];
+            footprint = body[i];
             switch (direction)
             {
-            case Direction::DROITE:
-                body[i] = {body[i].x, body[i].y + 1};
+            case Direction::RIGHT:
+                body[i] = {body[i].x + 1, body[i].y};
                 break;
-            case Direction::GAUCHE:
+            case Direction::LEFT:
+                body[i] = {body[i].x  - 1, body[i].y};
+                break;
+            case Direction::UP:
                 body[i] = {body[i].x, body[i].y - 1};
                 break;
-            case Direction::HAUT:
-                body[i] = {body[i].x - 1, body[i].y};
-                break;
-            case Direction::BAS:
-                body[i] = {body[i].x + 1, body[i].y};
+            case Direction::DOWN:
+                body[i] = {body[i].x, body[i].y  + 1};
                 break;
 
             default:
@@ -35,16 +34,41 @@ void Snake::move () {
         {
             // on echange la position du corps du serpent avec son empreinte laissé derrière lui
             chair = body[i];
-            body[i] = empreinte;
-            empreinte = chair;
+            body[i] = footprint;
+            footprint = chair;
         }
     }
 };
 
-void Snake::change_snake_direction (Direction const new_direction) {
-    if(new_direction != direction) {
-        std::cout << "NVL direction !\n";
-        direction = new_direction;
+void Snake::change_direction (Direction const new_direction) {
+    switch (new_direction)
+    {
+    case Direction::UP:
+        if(direction != Direction::DOWN) {
+            direction = new_direction;
+        }
+        break;
+
+    case Direction::DOWN:
+        if(direction != Direction::UP) {
+            direction = new_direction;
+        }
+        break;
+
+    case Direction::LEFT:
+        if(direction != Direction::RIGHT) {
+            direction = new_direction;
+        }
+        break;
+
+    case Direction::RIGHT:
+        if(direction != Direction::LEFT) {
+            direction = new_direction;
+        }
+        break;
+    
+    default:
+        break;
     }
 };
 
@@ -62,7 +86,7 @@ bool Snake::is_biting_its_tail () {
     return false;
 };
 
-// TODO faire fonction où il grandi
-void Snake::make_snake_grow() {
-    
+void Snake::grow() {
+    body.push_back({body[body.size()-1].x,body[body.size()-1].y});
+    score+=10;
 };
