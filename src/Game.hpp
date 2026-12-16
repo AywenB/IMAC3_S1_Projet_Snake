@@ -12,7 +12,7 @@
 
 struct Game {
     Snake snake {};
-    Enemy Enemy {};
+    Enemy enemy {};
     Grid plateau {};
     Position nourriture {};
     Direction new_direction {};

@@ -1,5 +1,13 @@
 #include "Enemy.hpp"
 
+
+/**
+ * En fonction de la position de l'ennemie, la fonction modifie les chances de choisir une direction
+ * int const hauteur terrain
+ * int const largeur terrain
+ * Position const position de l'ennemie
+ * return un tableau contenant la probabilité que chaque direction se réalise
+ */
 std::vector<Direction> definition_proba_direction(Position const position, int const width, int const height) {
     int proba_haut {4};
     int proba_bas {4};
@@ -50,13 +58,20 @@ std::vector<Direction> definition_proba_direction(Position const position, int c
     return tableau;
 }
 
+/**
+ * Change la direction de l'ennemie
+ * Direction & direction actuelle de l'ennemie
+ * Position const position actuelle de l'ennemie
+ * int const largeur terrain
+ * int const hauteur terrain
+ */
 void change_direction(Direction & direction, Position const position, int const width, int const height) {
 
     std::vector<Direction> tableau_probabilitees_direction = definition_proba_direction(position, width, height);
 
     int random = rand() %tableau_probabilitees_direction.size();
 
-    //changement de la probabilite de deplcaement
+    //changement de la probabilite de deplacement
     //en fonction de la position de l'ennemie
     //pour éviter qu'il se bloque contre un mur
 
@@ -96,6 +111,11 @@ void change_direction(Direction & direction, Position const position, int const 
     }
 };
 
+/**
+ * Bouge l'ennemie dans la grille
+ * int const largeur terrain
+ * int const hauteur terrain
+ */
 void Enemy::move(int const width, int const height) {
 
     change_direction(direction, position, width, height);
@@ -121,6 +141,11 @@ void Enemy::move(int const width, int const height) {
     }
 };
 
+/**
+ * Regarde si le serpent touche l'ennemie
+ * std::vector<Position> const snake_body
+ * return true ou false
+ */
 bool Enemy::is_touching_snake(std::vector<Position> const snake_body) {
     for (size_t i {}; i < snake_body.size(); i++)
     {

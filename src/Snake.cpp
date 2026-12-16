@@ -1,6 +1,8 @@
 #include "Snake.hpp"
 
-//TODO optimiser
+/**
+ * Bouge la position de chaque partie du corps du serpent
+ */
 void Snake::move () {
     Position chair{};
     Position footprint{};
@@ -40,6 +42,10 @@ void Snake::move () {
     }
 };
 
+/**
+ * Change la direction du serpent
+ * Direction const nouvelle direction
+ */
 void Snake::change_direction (Direction const new_direction) {
     switch (new_direction)
     {
@@ -72,6 +78,9 @@ void Snake::change_direction (Direction const new_direction) {
     }
 };
 
+/**
+ * Regarde si le serpent se mord la queue
+ */
 bool Snake::is_biting_its_tail () {
     for (size_t i{}; i < body.size(); i++)
     {
@@ -86,6 +95,9 @@ bool Snake::is_biting_its_tail () {
     return false;
 };
 
+/**
+ * fais grandir le serpent
+ */
 void Snake::grow() {
     body.push_back({body[body.size()-1].x,body[body.size()-1].y});
     score+=10;

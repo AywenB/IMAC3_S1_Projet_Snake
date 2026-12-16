@@ -1,5 +1,9 @@
 #include "Game.hpp"
 
+/**
+ * Initialise le plateau de jeu
+ * int choice
+ */
 void Game::initialize_game(int choice) {
     switch (choice)
     {
@@ -23,13 +27,15 @@ void Game::initialize_game(int choice) {
     plateau.initialize_borders(choice);
 }
 
+/**
+ * Si une des touches zqsd est touchées, la direction est changée.
+ */
 void Game::key_touch()
 {
     // Vide toutes les touches en attente sans bloquer la boucle de Game
     while (std::optional<terminal_ctrl::KeyCode> const key{terminal_ctrl::get_key_non_blocking()})
     {
 
-        //FIXME lorsqu'on met plusieurs case pour 1 action, les touches ne marchent plus
         switch (*key)
         {
         case terminal_ctrl::KeyCode::KEY_ESCAPE:
@@ -57,6 +63,9 @@ void Game::key_touch()
     }
 };
 
+/**
+ * Dessin du jeu dans le terminal
+ */
 void Game::draw()
 {
     for (size_t ligne{}; ligne < plateau.height; ligne++)
@@ -80,8 +89,8 @@ void Game::draw()
             }
             else if(there_is_the_snake_body) {
                 std::cout << snake.BODY;
-            } else if (Enemy.position.x == colonne && Enemy.position.y == ligne) {
-                std::cout << Enemy.CORPS;
+            } else if (enemy.position.x == colonne && enemy.position.y == ligne) {
+                std::cout << enemy.CORPS;
             } else {
                 std::cout << plateau.grid[ligne][colonne];
             }
@@ -90,7 +99,9 @@ void Game::draw()
     }
 };
 
-// boucle de Game
+/**
+ * Boucle de jeu
+ */
 void Game::play()
 {
     spawn_food();
@@ -106,7 +117,7 @@ void Game::play()
         key_touch();
         snake.change_direction(new_direction);
         snake.move();
-        Enemy.move(plateau.width, plateau.height);
+        enemy.move(plateau.width, plateau.height);
         // verification des collisions
         if (snake.is_biting_its_tail())
         {
@@ -119,7 +130,7 @@ void Game::play()
             
             running = false;
         }
-        if (Enemy.is_touching_snake(snake.body))
+        if (enemy.is_touching_snake(snake.body))
         {
             std::cout << "L'ennemie a touché le serpent !\n";
             
@@ -139,7 +150,9 @@ void Game::play()
     }
 };
 
-
+/**
+ * Définis la position de la nourriture dans la grille
+ */
 void Game::spawn_food() {
     bool on_peut_placer_la_nourriture {};
     Position position_aleatoire {};

@@ -1,5 +1,9 @@
 #include "Grid.hpp"
 
+/**
+ * Initialisation de la grille en fonction du choix de l'utilisateur
+ * int choix
+ */
 void Grid::initialize_borders(int choice)
 {
     std::cout << choice << std::endl;
@@ -98,6 +102,10 @@ void Grid::initialize_borders(int choice)
     }
 };
 
+/**
+ * Regarde si à la position donnée il y a un mur
+ * Position const position
+ */
 bool Grid::there_is_a_wall(Position const position)
 {
     if (grid[position.y][position.x] == WALL)
